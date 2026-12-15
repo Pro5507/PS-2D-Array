@@ -102,13 +102,12 @@ public class RingRotate {
         }
     }
 
-    public static void fill2Dfrom1D(int[][] arr, int[] la, int sno){
+    public static void fill2Dfrom1D(int[][] arr, int[] la, int sno) {
         int rmin = sno - 1;
         int cmin = sno - 1;
         int rmax = arr.length - sno;
         int cmax = arr[0].length - sno;
         int idx = 0;
-
         for (int row = rmin; row <= rmax; row++) {
             arr[row][cmin] = la[idx];
             idx++;
@@ -123,5 +122,29 @@ public class RingRotate {
         }
 
         rmax--;
+
+        for (int row = rmax; row >= rmin; row--) {
+
+            arr[row][cmax] = la[idx];
+            idx++;
+        }
+
+        cmax--;
+
+        for (int col = cmax; col >= cmin; col--) {
+            arr[rmin][col] = la[idx];
+            idx++;
+        }
+
+        rmin++;
+    }
+
+    public static void display(int[][] arr) {
+        for (int i = 0; i < arr.length; i++) {
+            for (int j = 0; j < arr[0].length; j++) {
+                System.out.print(arr[i][j] + " ");
+            }
+            System.out.println();
+        }
     }
 }
